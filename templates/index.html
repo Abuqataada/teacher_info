@@ -1,1 +1,406 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arndale Academy - Teacher Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .header i {
+            margin-right: 10px;
+        }
+
+        .modal-overlay {
+            display: block;
+            padding: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            color: #2c3e50;
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .teacher-form {
+            padding: 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .small {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .form-control-sm {
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-control-sm:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea.form-control-sm {
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-check-input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            color: #2c3e50;
+            cursor: pointer;
+        }
+
+        .text-muted {
+            color: #7f8c8d;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .mb-2 {
+            margin-bottom: 10px;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        .mt-3 {
+            margin-top: 15px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-content-end {
+            justify-content: flex-end;
+        }
+
+        .gap-1 {
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+        }
+
+        #statusMessage {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .status-success {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+        }
+
+        .status-error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .staff-id-display {
+            background: #e8f4fc;
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .staff-id-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .staff-id-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3498db;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Arndale Academy</h1>
+            <p>CBE Teacher Registration</p>
+        </div>
+
+        <div id="statusMessage"></div>
+
+        <div class="modal-overlay">
+            <div class="modal">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-user-plus"></i> Register New Teacher
+                    </h3>
+                </div>
+                
+                <form id="teacherForm" class="teacher-form">
+                    <input type="hidden" name="teacher_id" id="teacherId">
+                    
+                    <div class="staff-id-display" id="staffIdDisplay" style="display: none;">
+                        <div class="staff-id-label">Generated Staff ID</div>
+                        <div class="staff-id-value" id="staffIdValue"></div>
+                    </div>
+                    
+                    <div class="small mb-2">Personal Info</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="small">First Name *</label>
+                            <input type="text" name="first_name" id="firstName" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="small">Last Name *</label>
+                            <input type="text" name="last_name" id="lastName" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="small">Email *</label>
+                            <input type="email" name="email" class="form-control form-control-sm" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="small">Phone *</label>
+                            <input type="tel" name="phone" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    
+                    <div class="small mb-2 mt-3">Professional Info</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="small">Qualification *</label>
+                            <input type="text" name="qualification" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="small">Specialization *</label>
+                            <input type="text" name="specialization" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-2">
+                        <label class="small">Address *</label>
+                        <textarea name="address" class="form-control form-control-sm" rows="2" required></textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-1">
+                        <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-sm" id="submitBtn">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('teacherForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Remove empty teacher_id
+            if (!data.teacher_id) delete data.teacher_id;
+            
+            try {
+                const response = await fetch('/api/teachers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage(result.message, 'success');
+                    this.reset();
+                    document.getElementById('staffIdDisplay').style.display = 'none';
+                } else {
+                    showMessage(result.message || 'Error saving teacher', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('Reset form? All data will be lost.')) {
+                document.getElementById('teacherForm').reset();
+                document.getElementById('staffIdDisplay').style.display = 'none';
+                showMessage('Form reset', 'success');
+            }
+        });
+        
+        function showMessage(message, type) {
+            const msg = document.getElementById('statusMessage');
+            msg.textContent = message;
+            msg.className = `status-${type}`;
+            msg.style.display = 'block';
+            
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
